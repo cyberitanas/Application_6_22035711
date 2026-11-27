@@ -1,0 +1,3 @@
+NAME           IMAGE        COMMAND                  SERVICE   CREATED         STATUS         PORTS
+app6-flask-1   app6-flask   "python app.py"          flask     8 seconds ago   Up 8 seconds   5000/tcp
+app6-nginx-1   app6-nginx   "/docker-entrypoint.…"   nginx     8 seconds ago   Up 7 seconds   80/tcp, 0.0.0.0:443->443/tcp

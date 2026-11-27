@@ -1,0 +1,26 @@
+===== /app/app.py
+from flask import Flask, jsonify
+app = Flask(__name__)
+DUMMY_LOGS = [{'timestamp': '2025-01-01T12:00:00Z', 'event': 'login', 'user': 'alice'}, {'timestamp': '2025-01-01T12:05:00Z', 'event': 'file_upload', 'user': 'bob'}]
+@app.route('/')
+def index():
+    return '<h1>Centralised Audit Log Viewer</h1><a href="/logs">View Logs</a>'
+@app.route('/logs')
+def logs():
+    return jsonify(DUMMY_LOGS)
+@app.route('/health')
+def health():
+    return jsonify({'status': 'healthy'})
+===== /app/requirements.txt
+Flask==3.0.3
+Werkzeug==3.0.3
+gunicorn==21.2.0===== /app/Dockerfile
+FROM python:3.10-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]

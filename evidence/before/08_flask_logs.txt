@@ -1,0 +1,30 @@
+flask-1  | 2026-11-27 16:47:22,787 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+flask-1  |  * Running on all addresses (0.0.0.0)
+flask-1  |  * Running on http://127.0.0.1:5000
+flask-1  |  * Running on http://172.20.0.2:5000
+flask-1  | 2026-11-27 16:47:22,787 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
+flask-1  |  * Serving Flask app 'app'
+flask-1  |  * Debug mode: off
+flask-1  | 2026-11-27 16:47:36,246 INFO werkzeug Thread-1 (process_request_thread) : 172.20.0.3 - - [27/Nov/2026 16:47:36] "GET / HTTP/1.1" 200 -
+flask-1  | 2026-11-27 16:47:36,263 INFO app Thread-2 (process_request_thread) : Ingested audit event: test1
+flask-1  | 2026-11-27 16:47:36,263 INFO werkzeug Thread-2 (process_request_thread) : 172.20.0.3 - - [27/Nov/2026 16:47:36] "POST /ingest HTTP/1.1" 200 -
+flask-1  | 2026-11-27 16:47:36,284 ERROR app Thread-3 (process_request_thread) : Exception on /logs [GET]
+flask-1  | Traceback (most recent call last):
+flask-1  |   File "/usr/local/lib/python3.10/site-packages/flask/app.py", line 1473, in wsgi_app
+flask-1  |     response = self.full_dispatch_request()
+flask-1  |   File "/usr/local/lib/python3.10/site-packages/flask/app.py", line 882, in full_dispatch_request
+flask-1  |     rv = self.handle_user_exception(e)
+flask-1  |   File "/usr/local/lib/python3.10/site-packages/flask/app.py", line 880, in full_dispatch_request
+flask-1  |     rv = self.dispatch_request()
+flask-1  |   File "/usr/local/lib/python3.10/site-packages/flask/app.py", line 865, in dispatch_request
+flask-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+flask-1  |   File "/app/app.py", line 32, in view_logs
+flask-1  |     entries.append(json.loads(line))  # TODO - /ingest below doesn't actually write JSON, this will blow up once there's real data
+flask-1  |   File "/usr/local/lib/python3.10/json/__init__.py", line 346, in loads
+flask-1  |     return _default_decoder.decode(s)
+flask-1  |   File "/usr/local/lib/python3.10/json/decoder.py", line 337, in decode
+flask-1  |     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+flask-1  |   File "/usr/local/lib/python3.10/json/decoder.py", line 355, in raw_decode
+flask-1  |     raise JSONDecodeError("Expecting value", s, err.value) from None
+flask-1  | json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+flask-1  | 2026-11-27 16:47:36,287 INFO werkzeug Thread-3 (process_request_thread) : 172.20.0.3 - - [27/Nov/2026 16:47:36] "[35m[1mGET /logs HTTP/1.1[0m" 500 -

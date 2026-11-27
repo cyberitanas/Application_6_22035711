@@ -1,0 +1,51 @@
+* Host localhost:443 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:443...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:443...
+* Connected to localhost (127.0.0.1) port 443
+> GET / HTTP/1.1
+> Host: localhost:443
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Server: nginx/1.31.10
+< Date: Fri, 27 Nov 2026 16:47:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 701
+< Connection: keep-alive
+< 
+{ [701 bytes data]
+100   701  100   701    0     0  93804      0 --:--:-- --:--:-- --:--:--   97k
+* Connection #0 to host localhost left intact
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Log Collector</title>
+</head>
+<body>
+    <h1>Audit Log Collector</h1>
+    <ul>
+        <li><a href="/logs">View Audit Logs</a></li>
+    </ul>
+
+    <h2>Submit a Test Event</h2>
+    <!-- For demoing ingestion from another service -->
+    <form action="/ingest" method="POST">
+        <div>
+            <label for="event">Event:</label><br>
+            <input type="text" id="event" name="event" required>
+        </div>
+        <br>
+        <div>
+            <input type="submit" value="Submit Event">
+        </div>
+    </form>
+</body>
+</html>

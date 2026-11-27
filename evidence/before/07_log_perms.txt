@@ -1,0 +1,3 @@
+total 8
+-rw-r--r-- 1 root root    6 Nov 27 16:47 audit.log
+-rw-r--r-- 1 root root 2258 Nov 27 16:47 flask_app.log

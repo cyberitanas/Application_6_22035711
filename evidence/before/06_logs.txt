@@ -1,0 +1,29 @@
+* Host localhost:443 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:443...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:443...
+* Connected to localhost (127.0.0.1) port 443
+> GET /logs HTTP/1.1
+> Host: localhost:443
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 500 INTERNAL SERVER ERROR
+< Server: nginx/1.31.10
+< Date: Fri, 27 Nov 2026 16:47:36 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 265
+< Connection: keep-alive
+< 
+{ [265 bytes data]
+100   265  100   265    0     0  22170      0 --:--:-- --:--:-- --:--:-- 24090
+* Connection #0 to host localhost left intact
+<!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>

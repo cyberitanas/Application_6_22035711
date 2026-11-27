@@ -1,0 +1,54 @@
+time="2026-11-27T16:47:30Z" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image app6-flask Building 
+ Image app6-flask Building 
+Sending build context to Docker daemon  43.54kB
+Step 1/10 : FROM majidockerid/uwe:application7
+ ---> 8c1e0a48dc03
+Step 2/10 : WORKDIR /app
+ ---> Using cache
+ ---> d7291d2231f6
+Step 3/10 : COPY requirements.txt /app/requirements.txt
+ ---> Using cache
+ ---> 4da7f61ca502
+Step 4/10 : RUN pip install --no-cache-dir -r requirements.txt
+ ---> Using cache
+ ---> b07637a37916
+Step 5/10 : COPY templates /app/templates
+ ---> Using cache
+ ---> ab3f15bd390b
+Step 6/10 : COPY flask_app.py /app/app.py
+ ---> Using cache
+ ---> 4418f6fc4a3a
+Step 7/10 : RUN mkdir -p /app/logs
+ ---> Using cache
+ ---> eef67b503daf
+Step 8/10 : EXPOSE 5000
+ ---> Using cache
+ ---> 9fb34d2ec31b
+Step 9/10 : CMD ["python", "app.py"]
+ ---> Using cache
+ ---> 00da603e0d78
+Step 10/10 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 29226c2619e9
+Successfully built 29226c2619e9
+Successfully tagged app6-flask:latest
+ Image app6-flask Built 
+ Image app6-flask Built 
+ Image app6-nginx Building 
+ Image app6-nginx Building 
+Sending build context to Docker daemon  43.87kB
+Step 1/3 : FROM nginx:alpine
+ ---> 7fc0fb4af7bf
+Step 2/3 : COPY nginx.conf /etc/nginx/nginx.conf
+ ---> Using cache
+ ---> ad0fb172052c
+Step 3/3 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 283ef6a14cb3
+Successfully built 283ef6a14cb3
+Successfully tagged app6-nginx:latest
+ Image app6-nginx Built 
+ Image app6-nginx Built 
+ Container app6-nginx-1 Running 
+ Container app6-flask-1 Running 

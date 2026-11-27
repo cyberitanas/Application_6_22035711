@@ -1,0 +1,7 @@
+/app:
+total 20
+drwxr-xr-x 1 root root 4096 Sep 26 14:08 .
+drwxr-xr-x 1 root root 4096 Nov 27 16:51 ..
+-rw-r--r-- 1 root root  172 Sep 26 13:40 Dockerfile
+-rw-r--r-- 1 root root  471 Sep 26 12:52 app.py
+-rw-r--r-- 1 root root   45 Sep 26 13:38 requirements.txt

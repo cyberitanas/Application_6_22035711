@@ -1,0 +1,17 @@
+* Host localhost:443 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:443...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:443...
+* Connected to localhost (127.0.0.1) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* OpenSSL/3.0.13: error:0A00010B:SSL routines::wrong version number
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection
+curl: (35) OpenSSL/3.0.13: error:0A00010B:SSL routines::wrong version number
