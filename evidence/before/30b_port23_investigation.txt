@@ -1,0 +1,23 @@
+LISTEN 0      128          0.0.0.0:23         0.0.0.0:*    users:(("inetd",pid=19498,fd=7))                        
+LISTEN 0      128             [::]:23            [::]:*    users:(("inetd",pid=19498,fd=8))                        
+  inetd.service                                                                                                                 loaded    active     running   Internet superserver
+ii  inetutils-telnet                               2:2.5-3ubuntu4.2                         amd64        telnet client
+ii  inetutils-telnetd                              2:2.5-3ubuntu4.2                         amd64        telnet server
+ii  openbsd-inetd                                  0.20221205-3build4                       amd64        OpenBSD Internet Superserver
+ii  telnet                                         0.17+2.5-3ubuntu4.2                      all          transitional dummy package for inetutils-telnet default switch
+ii  telnetd                                        0.17+2.5-3ubuntu4.2                      all          transitional dummy package for inetutils-telnetd default switch
+ii  update-inetd                                   4.53                                     all          inetd configuration file updater
+app6-nginx-1 80/tcp, 0.0.0.0:443->443/tcp
+app6-flask-1 5000/tcp
+application_6-nginx-1 
+application_6-flask-1 
+2024-04-24 10:47:59 install update-inetd:all <none> 4.53
+2026-09-08 12:39:44 install openbsd-inetd:amd64 <none> 0.20221205-3build4
+2026-09-08 12:39:45 install inetutils-telnetd:amd64 <none> 2:2.5-3ubuntu4.2
+2026-09-08 12:39:45 install telnetd:all <none> 0.17+2.5-3ubuntu4.2
+● inetd.service - Internet superserver
+     Loaded: loaded (/usr/lib/systemd/system/inetd.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-11-27 20:33:41 GMT; 14min ago
+       Docs: man:inetd(8)
+   Main PID: 19498 (inetd)
+telnet	stream	tcp	nowait	root	/usr/sbin/tcpd	/usr/sbin/telnetd

@@ -1,0 +1,20 @@
+== 1 newline injection (forged audit line)
+
+== 2 empty / missing field
+
+== 3 HTML/script payload
+
+== 4 900KB payload (under nginx 1MB)
+
+== 5 2MB payload (over nginx 1MB)
+000
+== 6 rate limit: 500 requests
+
+real	0m3.258s
+user	0m1.662s
+sys	0m1.618s
+== 7 wrong method
+000
+== audit.log state
+1 6 logs/audit.log
+test1

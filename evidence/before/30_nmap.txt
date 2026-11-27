@@ -1,0 +1,30 @@
+# Nmap 7.94SVN scan initiated Fri Nov 27 20:45:09 2026 as: nmap -sV -sC -p- -oN evidence/before/30_nmap.txt 192.168.44.140
+Nmap scan report for UWEcyberVM (192.168.44.140)
+Host is up (0.000075s latency).
+Not shown: 65532 closed tcp ports (conn-refused)
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.19 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 bc:59:fa:ff:6c:3a:c9:93:e3:15:ca:da:31:1b:ba:72 (ECDSA)
+|_  256 92:44:fc:82:28:bc:f4:ff:90:a7:89:eb:e1:34:ae:87 (ED25519)
+23/tcp  open  telnet
+443/tcp open  http    nginx 1.31.10
+|_http-server-header: nginx/1.31.10
+|_http-title: Audit Log Collector
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port23-TCP:V=7.94SVN%I=7%D=11/27%Time=6B09EBDC%P=x86_64-pc-linux-gnu%r(
+SF:NULL,15,"\xff\xfb%\xff\xfb&\xff\xfd\x18\xff\xfd\x20\xff\xfd#\xff\xfd'\x
+SF:ff\xfd\$")%r(GenericLines,15,"\xff\xfb%\xff\xfb&\xff\xfd\x18\xff\xfd\x2
+SF:0\xff\xfd#\xff\xfd'\xff\xfd\$")%r(tn3270,21,"\xff\xfb%\xff\xfb&\xff\xfd
+SF:\x18\xff\xfd\x20\xff\xfd#\xff\xfd'\xff\xfd\$\xff\xfe\x19\xff\xfc\x19\xf
+SF:f\xfd\0\xff\xfb\0")%r(GetRequest,15,"\xff\xfb%\xff\xfb&\xff\xfd\x18\xff
+SF:\xfd\x20\xff\xfd#\xff\xfd'\xff\xfd\$")%r(RPCCheck,15,"\xff\xfb%\xff\xfb
+SF:&\xff\xfd\x18\xff\xfd\x20\xff\xfd#\xff\xfd'\xff\xfd\$")%r(Help,15,"\xff
+SF:\xfb%\xff\xfb&\xff\xfd\x18\xff\xfd\x20\xff\xfd#\xff\xfd'\xff\xfd\$")%r(
+SF:SIPOptions,15,"\xff\xfb%\xff\xfb&\xff\xfd\x18\xff\xfd\x20\xff\xfd#\xff\
+SF:xfd'\xff\xfd\$")%r(NCP,15,"\xff\xfb%\xff\xfb&\xff\xfd\x18\xff\xfd\x20\x
+SF:ff\xfd#\xff\xfd'\xff\xfd\$");
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 27 20:46:03 2026 -- 1 IP address (1 host up) scanned in 54.61 seconds
