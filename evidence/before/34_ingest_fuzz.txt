@@ -1,20 +1,33 @@
-== 1 newline injection (forged audit line)
+-- newline
+{"status":"recorded"}
 
-== 2 empty / missing field
+-- empty
+{"error":"No event supplied"}
+{"error":"No event supplied"}
 
-== 3 HTML/script payload
+-- script
+{"status":"recorded"}
 
-== 4 900KB payload (under nginx 1MB)
+-- 900kb
+{"status":"recorded"}
 
-== 5 2MB payload (over nginx 1MB)
-000
-== 6 rate limit: 500 requests
+-- 2mb
+413
+-- 500 reqs
 
-real	0m3.258s
-user	0m1.662s
-sys	0m1.618s
-== 7 wrong method
-000
-== audit.log state
-1 6 logs/audit.log
+real	0m4.369s
+user	0m1.691s
+sys	0m1.850s
+-- GET on ingest
+405
+-- audit.log
+   505 904467 logs/audit.log
 test1
+real event
+FORGED: admin deleted all logs
+<script>alert(1)</script>
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+total 3068
+-rw-r--r-- 1 root root  904467 Nov 27 20:49 audit.log
+-rw-r--r-- 1 root root 2231615 Nov 30 18:21 flask_app.log
+logs page: 500
