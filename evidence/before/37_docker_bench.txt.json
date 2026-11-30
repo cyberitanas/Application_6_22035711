@@ -1,6 +1,6 @@
 {
   "dockerbenchsecurity": "1.6.0",
-  "start": 1796063247,
+  "start": 1796063429,
   "tests": [
     {
       "id": "1",
@@ -395,9 +395,9 @@
           "id": "4.6",
           "desc": "Ensure that HEALTHCHECK instructions have been added to container images (Automated)",
           "result": "WARN",
-          "details": "Images w/o HEALTHCHECK:  [app6-nginx:latest application_6-nginx:latest] [app6-nginx:latest application_6-nginx:latest] [app6-flask:latest application_6-flask:latest] [app6-flask:latest application_6-flask:latest] [nginx:alpine] [practicemfaapp-flask-app:latest] [aquasec/trivy:latest] [flask-app:latest] [python_web_app:1.0] [python_with_nano:2.0] [python_with_nano:1.0] [majidockerid/uwe:application7] [majidockerid/uwe:application6] [hello-world:latest] [python:3.9-slim] [python:3.13.0] [majidockerid/uwe:couchdb]",
+          "details": "Images w/o HEALTHCHECK:  [app6-flask:latest application_6-flask:latest] [app6-flask:latest application_6-flask:latest] [app6-nginx:latest application_6-nginx:latest] [app6-nginx:latest application_6-nginx:latest] [nginx:alpine] [practicemfaapp-flask-app:latest] [aquasec/trivy:latest] [flask-app:latest] [python_web_app:1.0] [python_with_nano:2.0] [python_with_nano:1.0] [majidockerid/uwe:application7] [majidockerid/uwe:application6] [hello-world:latest] [python:3.9-slim] [python:3.13.0] [majidockerid/uwe:couchdb]",
           "items": [
-            "[app6-nginx:latest","application_6-nginx:latest]","[app6-nginx:latest","application_6-nginx:latest]","[app6-flask:latest","application_6-flask:latest]","[app6-flask:latest","application_6-flask:latest]","[nginx:alpine]","[practicemfaapp-flask-app:latest]","[aquasec/trivy:latest]","[flask-app:latest]","[python_web_app:1.0]","[python_with_nano:2.0]","[python_with_nano:1.0]","[majidockerid/uwe:application7]","[majidockerid/uwe:application6]","[hello-world:latest]","[python:3.9-slim]","[python:3.13.0]","[majidockerid/uwe:couchdb]"
+            "[app6-flask:latest","application_6-flask:latest]","[app6-flask:latest","application_6-flask:latest]","[app6-nginx:latest","application_6-nginx:latest]","[app6-nginx:latest","application_6-nginx:latest]","[nginx:alpine]","[practicemfaapp-flask-app:latest]","[aquasec/trivy:latest]","[flask-app:latest]","[python_web_app:1.0]","[python_with_nano:2.0]","[python_with_nano:1.0]","[majidockerid/uwe:application7]","[majidockerid/uwe:application6]","[hello-world:latest]","[python:3.9-slim]","[python:3.13.0]","[majidockerid/uwe:couchdb]"
           ]
         },
         {
@@ -718,5 +718,5 @@
   ],
   "checks": 117,
   "score": 6,
-  "end": 1796063313
+  "end": 1796063482
 }
