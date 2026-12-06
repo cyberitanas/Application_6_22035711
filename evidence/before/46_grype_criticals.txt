@@ -1,0 +1,12 @@
+CVE-2026-115557 | python 3.10.21 | Python has added a denylist for known compromised certificates to the "ssl" module to ensure user safety even without certificate revocation configured. Known compromised certificates will automatically be rejected regardless of the SSLContext policy configuration.
+CVE-2026-19445 | python 3.10.21 | A remote, unauthenticated TLS client can make a server crash or call
+through a freed pointer if its sni_callback assigns a different context to
+SSLSocket.context (the documented way to select a certificate per server
+name) and nothing else keeps the original ssl.SSLContext alive. Typical
+cases are servers that create an SSLContext per connection or replace it
+while connections are open; servers that wrap their listening socket with
+it are not affected.
+
+
+Mitigation: keep a reference to every SSLContext that sets sni_callback for
+the lifetime of the server. TLS clients are not affected.

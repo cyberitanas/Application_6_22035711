@@ -1,0 +1,7 @@
+/ -> 502
+/logs -> 502
+/ingest -> 502
+/app.py -> 502
+/flask_app.py -> 502
+/logs/audit.log -> 502
+/app/logs/audit.log -> 502
