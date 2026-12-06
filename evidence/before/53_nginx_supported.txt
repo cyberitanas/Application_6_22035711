@@ -1,0 +1,5 @@
+== running
+Server: nginx/1.31.10
+== nginx.org download page (first = mainline, second = stable)
+nginx-1.31.10
+nginx-1.30.8
