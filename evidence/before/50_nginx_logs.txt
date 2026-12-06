@@ -1,0 +1,10 @@
+== nginx log files
+total 0
+lrwxrwxrwx    1 root     root            11 Nov 23 19:53 access.log -> /dev/stdout
+lrwxrwxrwx    1 root     root            11 Nov 23 19:53 error.log -> /dev/stderr
+== last nginx log lines
+nginx-1  | 2026/12/06 16:31:59 [error] 22#22: *13 connect() failed (113: Host is unreachable) while connecting to upstream, client: 192.168.44.140, server: myserver.com, request: "GET /app/logs/audit.log HTTP/1.1", upstream: "http://172.20.0.2:5000/app/logs/audit.log", host: "192.168.44.140:443"
+nginx-1  | 192.168.44.140 - - [06/Dec/2026:16:56:58 +0000] "POST /ingest HTTP/1.1" 200 22 "-" "curl/8.5.0"
+nginx-1  | 192.168.44.140 - - [06/Dec/2026:17:04:22 +0000] "POST /ingest HTTP/1.1" 200 22 "-" "curl/8.5.0"
+== docker log driver config
+{json-file map[]}

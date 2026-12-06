@@ -1,0 +1,4 @@
+== server_tokens in config (count)
+0
+== Server header in response
+Server: nginx/1.31.10

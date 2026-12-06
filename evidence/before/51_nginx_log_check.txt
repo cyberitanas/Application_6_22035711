@@ -1,0 +1,8 @@
+== V-278385 config files + log settings
+# configuration file /etc/nginx/nginx.conf:
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+== V-278388 real log file perms
+-rw-r----- 1 root root 904479 Dec  6 17:04 /var/lib/docker/containers/87e96008749b6d99a367a54ade0c525d7370f955497708db85d875743d530c84/87e96008749b6d99a367a54ade0c525d7370f955497708db85d875743d530c84-json.log
