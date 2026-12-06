@@ -1,0 +1,4 @@
+== flask
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+== nginx
+PRETTY_NAME="Alpine Linux v3.24"
