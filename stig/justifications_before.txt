@@ -1,0 +1,263 @@
+### V-222399
+FD: Went through flask_app.py and it's just a basic Flask app returning HTML and JSON. There's no SOAP or WS-Security in it at all.
+C:
+
+### V-222400
+FD: Looked through the code and the only routes are /, /ingest and /logs. Nothing uses WS-Security or SAML so there are no message validity periods to check.
+C:
+
+### V-222403
+FD: Checked the code and SAML isn't used anywhere, so there's no SubjectConfirmation element to look at.
+C:
+
+### V-222404
+FD: No SAML assertions anywhere in the code, so NotBefore, NotOnOrAfter and OneTimeUse don't come into it.
+C:
+
+### V-222432
+FD: Browsed the app and read through the code, there's no login page or any kind of authentication, so nothing to lock out.
+C: Once I add a login it needs to lock the account after 3 failed attempts within 15 minutes, will check that in the after checklist.
+
+### V-222446
+FD: Opened audit.log and the entries are just whatever text was sent, no time at all. To double check I ran date -u, posted "clock test" straight after with curl, and the new line was literally just "clock test" (evidence 48 and 49).
+C: Going to change the audit records to JSON with a UTC timestamp taken from the system clock.
+
+### V-222448
+FD: There's no IP address anywhere in audit.log. flask_app.log does show one, but it's 172.20.0.3 which is the Nginx container, so the real client IP never makes it through even though Nginx is passing it on (evidence 48).
+C: Plan is to pull the real client IP from X-Forwarded-For / X-Real-IP (only trusting Nginx) and add it to every record.
+
+### V-222449
+FD: None of the audit records have a username or user ID, which makes sense because there's no login in the app so it has no idea who anyone is (evidence 48).
+C: Adding authentication, then the logged in user (or the service name for /ingest) goes into each record.
+
+### V-222474
+FD: Reading through audit.log there's nothing to say which part of the app created each entry, it's only the free text that was posted to /ingest (evidence 48).
+C: Will add event type and endpoint fields to the new JSON records.
+
+### V-222476
+FD: No line in audit.log says whether anything succeeded or failed. The /logs 500 errors I hit during the ffuf scan don't show up in it at all either (evidence 48 and 35).
+C: Adding an outcome field and making sure failed or denied requests get logged too.
+
+### V-222477
+FD: I could post to /ingest without any credentials and nothing in the log says who sent what. That's how the "FORGED: admin deleted all logs" line got in there (evidence 48).
+C: /ingest will need a token per service, and that identity gets saved with each record.
+
+### V-222487
+FD: There's nowhere to look at the audit records together. /logs gives a 500 (evidence 35) and the Nginx logs only live in Docker's stdout log (evidence 50), completely separate from audit.log.
+C: Pulling the Nginx and app logs into one place needs a central log server or SIEM, which is out of scope for the lab. Accepting this with a timeline in the compliance doc.
+
+### V-222488
+FD: /logs crashes with a 500 (evidence 35), and even if it worked the code just dumps every line. There's no way to filter by user, IP, time or event type.
+C: Adding filters to /logs for date range, user, event type and IP.
+
+### V-222489
+FD: There's no reporting or audit reduction feature anywhere. The only audit page is /logs, which returns a 500 and doesn't have any search or report option in the code (evidence 35).
+C: Adding search, filtering and CSV/JSON export to /logs.
+
+### V-222490
+FD: Can't review or analyse anything on demand. /logs is broken with a 500 (evidence 35) and has no search even if it did work.
+C: Search and filtering on /logs will cover this.
+
+### V-222491
+FD: If something went wrong you couldn't investigate it afterwards. The records have no time, user or IP (evidence 48) and there's no way to search them.
+C: Structured records plus search on /logs should sort this out.
+
+### V-222492
+FD: No way to generate a report at all. /logs returns a 500 (evidence 35) and there's no export option.
+C: Adding CSV/JSON export of filtered results on /logs.
+
+### V-222499
+FD: The records don't have a time stamp at all (evidence 48 and 49), so one second granularity isn't possible.
+C: The new timestamps will be ISO 8601 in UTC, down to the second at least.
+
+### V-222504
+FD: The only audit tool is the /logs page and anyone can reach it, there's no access control. I also ran id in the Flask container and it's running as root (uid=0, evidence 43), so anyone with Docker access could change it and nothing would notice.
+C: Running the app as a non root user with a read only container filesystem, so the code behind /logs can't be changed from inside the container.
+
+### V-222505
+FD: Same situation as V-222504. /logs has no authentication and the container runs as root (evidence 43), so there's nothing stopping the audit tool being removed.
+C: Same as V-222504, non root user and read only filesystem so the audit tool can't be deleted, and it can always be rebuilt from the image in git.
+
+### V-222507
+FD: In flask_app.py lines 45 and 46 the records are written with a plain f.write(event + '\n'), no hash, signature or MAC. There's even a TODO from the developer saying it should be hash chained. My fake "FORGED" entry went in without any problem (evidence 48).
+C: Going to add an HMAC SHA256 hash chain with the key stored outside the logs folder, plus a way to verify the chain.
+
+### V-222536
+FD: The app has no accounts or passwords at all, so there's no password length to enforce.
+C: Once I add a login this will need a minimum of 15 characters, will re-check then.
+
+### V-222542
+FD: There are no passwords stored anywhere since the app doesn't have accounts.
+C: When I add a login the passwords need to be stored as hashes, will re-check then.
+
+### V-222543
+FD: Nothing sends passwords because there's no login in the app.
+C: Will re-check after adding a login, TLS should cover this.
+
+### V-222550
+FD: Checked the code and nginx.conf, there's no PKI or certificate based login.
+C:
+
+### V-222551
+FD: No PKI based authentication is used, so there aren't any user private keys involved.
+C:
+
+### V-222554
+FD: Looked through the templates and there's no password or PIN field anywhere.
+C: When I add the login form the password box needs to be a password input so it's masked.
+
+### V-222555
+FD: There's no authentication in the app so no crypto module is being used for it.
+C: Will look at this after adding a login. Proper FIPS validated crypto would need a FIPS base image, which I'll probably have to accept with a timeline.
+
+### V-222577
+FD: Checked the code and the response headers, the app doesn't create sessions or set any cookies so there are no session IDs to leak.
+C: When I add sessions the cookie needs to be Secure and HttpOnly and the session ID must never go in a URL.
+
+### V-222578
+FD: The original app has no sessions and no logoff.
+C: When I add sessions, logging out needs to clear the session and its cookie.
+
+### V-222585
+FD: There was no test plan so I tested it myself. I stopped the Flask container but left Nginx running, then requested 7 paths with curl including /app.py and the audit log locations. Every one came back 502 and nothing was exposed (evidence 47).
+C: Will run the same test again after the fixes.
+
+### V-222601
+FD: Searched all the templates for type="hidden" and there aren't any hidden fields (evidence 45).
+C:
+
+### V-222602
+FD: I could only check this through the code. Jinja2 autoescapes the .html templates and logs.html line 13 uses {{ entry }} without |safe. I couldn't test it live because /logs crashes, even though there's a <script> payload sitting in audit.log (evidence 48).
+C: Need to test it properly once /logs is working.
+
+### V-222604
+FD: Searched flask_app.py for subprocess, os.system, popen, eval and exec and none of them are there, the app never runs OS commands (evidence 45).
+C:
+
+### V-222607
+FD: There's no database, the app just writes to flat files.
+C:
+
+### V-222608
+FD: The app doesn't parse any XML, it only handles form data and JSON.
+C:
+
+### V-222612
+FD: The app is written in Python, which is memory safe. Grype found two Critical CVEs in Python 3.10.21 and I looked them both up. The only memory one (CVE-2026-19445, use after free in ssl) only affects TLS servers using sni_callback, which this app doesn't do (evidence 46).
+C: Upgrading off Python 3.10 (end of life, see V-222658) removes both of these CVEs anyway.
+
+### V-222620
+FD: Looking at docker-compose.yml it's a single Docker host in a lab, not deployed in a DoD DMZ or as a tiered DMZ app.
+C:
+
+### V-222643
+FD: The app doesn't handle any classified or marked data.
+C:
+
+### V-222662
+FD: There are no accounts in the app so there are no default passwords to change.
+C: Once there's a login I need to make sure no default credentials get shipped.
+
+### V-265634
+FD: The app doesn't deal with classified information, so NSA approved crypto isn't needed.
+C:
+
+### V-278385
+FD: Ran nginx -qT in the container like the check text says. There's no log_format or access_log set, so Nginx falls back to the default combined format, which is missing $server_name, $server_addr, $request_id and $http_x_forwarded_for. Strictly the check only fails custom formats, but I've marked it open because the default doesn't have the minimum fields it asks for (evidence 51).
+C: Adding a custom log_format with all the required fields.
+
+### V-278389
+FD: nginx.conf line 5 is just listen 443 with no ssl, so port 443 is serving plain HTTP. testssl confirmed it couldn't negotiate TLS at all (evidence 33).
+C: Making 443 HTTPS only.
+
+### V-278395
+FD: Ran nginx -qT and server_tokens doesn't appear anywhere (count was 0). Checked the Server header with curl and it shows the exact version, nginx/1.31.10 (evidence 52).
+C: Setting server_tokens off.
+
+### V-278396
+FD: Listed /var/log/nginx in the container and both logs are just symlinks to stdout and stderr, and docker inspect shows the default json-file driver. Nothing gets sent to a central log server (evidence 50).
+C: Accepting this for now since setting up a SIEM or syslog server is out of scope for the lab. Timeline is in the compliance doc.
+
+### V-278402
+FD: Ran nginx -qT and the config sets X-Real-IP, X-Forwarded-For and X-Forwarded-Proto on everything passed to Flask, so Nginx is doing its part. Flask ignoring them is an app problem and I've covered that under the AS&D rules (evidence 51).
+C:
+
+### V-278404
+FD: There's no limit_req, limit_conn or client_max_body_size in nginx.conf. I posted a really long string of A's to /ingest and it went straight into the audit log (evidence 48).
+C: Adding rate limiting, connection limits and a max request body size.
+
+### V-278405
+FD: testssl couldn't find any TLS on 443, so no FIPS approved ciphers are being used (evidence 33).
+C: Setting up TLS 1.2 and 1.3 only with ciphers from NIST SP 800-52.
+
+### V-278407
+FD: Checked /etc/os-release in the Nginx image and it's Alpine 3.24. Its OpenSSL isn't a FIPS validated build (evidence 42).
+C: Accepting this for now as it would need a FIPS validated base image. Timeline is in the compliance doc.
+
+### V-206359
+FD: Looked at the Nginx access log with docker compose logs and each line has the method and URI, e.g. "POST /ingest HTTP/1.1", so you can tell what type of event it was (evidence 50).
+C:
+
+### V-206360
+FD: Every line in the Nginx access log has the date and time, e.g. [06/Dec/2026:17:04:22 +0000] (evidence 50).
+C:
+
+### V-206361
+FD: Ran nginx -qT and compared the fields. The default log format has no $server_name or $server_addr, so you can't tell where in the server the event happened (evidence 51).
+C: Same fix as V-278385, a custom log_format.
+
+### V-206362
+FD: The Nginx access log has the client IP on every line, e.g. 192.168.44.140 (evidence 50).
+C:
+
+### V-206363
+FD: Sent requests from the VM and checked the Nginx log. Nginx is the proxy here and it logs the real client IP 192.168.44.140, not a proxy address (evidence 50).
+C: Flask behind it only sees the Nginx IP, but that's covered under the AS&D rules.
+
+### V-206364
+FD: The status code is on every line of the Nginx log, e.g. 200, so the outcome is recorded (evidence 50).
+C:
+
+### V-206367
+FD: Ran date -u and posted an event with curl straight after. The OS said 17:04:22 UTC and the Nginx log has the same request at 17:04:22 +0000, so it's using the system clock (evidence 49 and 50).
+C:
+
+### V-206368
+FD: Used docker inspect to find where Docker actually keeps the Nginx log, then ran ls -l on it with sudo. It's -rw-r----- root root, so only privileged users can get to it (evidence 51).
+C: Worth noting anyone in the docker group can still read it through docker logs.
+
+### V-206369
+FD: Same ls -l on the Docker log file, only root can write to it (-rw-r----- root root, evidence 51).
+C:
+
+### V-206387
+FD: The app has no login, so no passwords are sent to the web server.
+C: Will re-check after adding a login, TLS will cover it.
+
+### V-206390
+FD: Went through nginx.conf and Nginx isn't encrypting any stored data in this setup.
+C:
+
+### V-206399
+FD: Nginx doesn't create any sessions here, it just proxies through to Flask.
+C:
+
+### V-206421
+FD: docker inspect shows the log config as {json-file map[]}, so no max size and no rotation. The logs will just keep growing until the disk fills up (evidence 50).
+C: Setting max-size and max-file on the logging driver in docker-compose.yml.
+
+### V-206425
+FD: The Nginx log times are in UTC, they all show +0000 (evidence 50).
+C:
+
+### V-206426
+FD: Time stamps in the Nginx log go down to the second, e.g. 17:04:22 (evidence 50).
+C:
+
+### V-206431
+FD: There's no login so no user IDs or passwords are handled at all.
+C: Will re-check after adding a login, the TLS fix will encrypt user IDs and passwords in transit.
+
+### V-279029
+FD: Got the version from the Server header (nginx/1.31.10) and compared it to the nginx.org download page with curl. It matches the current mainline release, stable is 1.30.8 (evidence 52 and 53).
+C: Pinning the version in the Dockerfile so it's controlled, and updating it when new supported releases come out.
