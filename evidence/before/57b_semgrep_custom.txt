@@ -1,0 +1,35 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1 file tracked by git with 1 Code rule:
+  Scanning 1 file.
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                     
+    /src/flask_app.py
+   ❯❯❱ semgrep.app6-log-injection
+          ❰❰ Blocking ❱❱
+          Untrusted form input reaches the audit log or app log without sanitising (log injection)
+                                                                                                  
+           46┆ f.write(event + '\n')  # TODO - should be structured/JSON and hash-chained, this is just a
+               raw string appended                                                                       
+            ⋮┆----------------------------------------
+           48┆ app.logger.info(f"Ingested audit event: {event}")
+
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 1
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 1 rule on 1 file: 2 findings.

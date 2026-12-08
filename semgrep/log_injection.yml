@@ -1,0 +1,11 @@
+rules:
+  - id: app6-log-injection
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: Untrusted form input reaches the audit log or app log without sanitising (log injection)
+    pattern-sources:
+      - pattern: request.form.get(...)
+    pattern-sinks:
+      - pattern: $F.write(...)
+      - pattern: $LOG.info(...)
