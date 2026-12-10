@@ -7,6 +7,15 @@ services:
       - ../app6_data/logs:/app/logs
     expose:
       - "5000"
+    environment:
+      - ADMIN_USER=admin
+    # Mounted at /run/secrets/<name>; files are owned by the app user (10001) with mode 600
+    secrets:
+      - flask_secret_key
+      - audit_hmac_key
+      - ingest_token
+      - admin_password_hash
+      - admin_totp_secret
 
   nginx:
     build:
@@ -20,3 +29,15 @@ services:
       - ./certs:/etc/nginx/certs:ro
     depends_on:
       - flask
+
+secrets:
+  flask_secret_key:
+    file: ../app6_data/secrets/flask_secret_key
+  audit_hmac_key:
+    file: ../app6_data/secrets/audit_hmac_key
+  ingest_token:
+    file: ../app6_data/secrets/ingest_token
+  admin_password_hash:
+    file: ../app6_data/secrets/admin_password_hash
+  admin_totp_secret:
+    file: ../app6_data/secrets/admin_totp_secret

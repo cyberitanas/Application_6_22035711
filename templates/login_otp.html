@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification code - Audit Log Collector</title>
+</head>
+<body>
+    <h1>Audit Log Collector</h1>
+    <h2>Enter your authenticator code (step 2 of 2)</h2>
+    <p>Open your authenticator app and enter the 6-digit code for the Audit Log Collector.
+       You have 2 minutes.</p>
+    {% if error %}<p><strong>{{ error }}</strong></p>{% endif %}
+    <form action="{{ url_for('login_otp') }}" method="POST" autocomplete="off">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p><label for="otp_code">6-digit code</label><br>
+        <input id="otp_code" name="otp_code" required maxlength="6" inputmode="numeric"
+               pattern="[0-9]{6}" autocomplete="one-time-code"></p>
+        <p><input type="submit" value="Verify"></p>
+    </form>
+    <p><a href="{{ url_for('login') }}">Start again</a></p>
+</body>
+</html>

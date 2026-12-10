@@ -8,14 +8,50 @@
 <body>
     <h1>Audit Logs</h1>
 
-    <ul>
-        {% for entry in entries %}
-            <li>{{ entry }}</li>
-        {% else %}
-            <li>No audit events recorded yet.</li>
-        {% endfor %}
-    </ul>
+    {% if chain.valid %}
+    <p><strong>Integrity: OK</strong> - {{ chain.records }} records, HMAC chain verified.</p>
+    {% else %}
+    <p><strong>Integrity: FAILED</strong> at line {{ chain.broken_at_line }} ({{ chain.reason }}).
+       Records from this point cannot be trusted.</p>
+    {% endif %}
 
-    <p><a href="/">Back to Home</a></p>
+    <form action="{{ url_for('view_logs') }}" method="GET">
+        <label for="q">Search</label>
+        <input id="q" name="q" value="{{ filters.q }}" maxlength="100">
+        <label for="outcome">Outcome</label>
+        <select id="outcome" name="outcome">
+            <option value="">any</option>
+            {% for o in ["success", "failure"] %}
+            <option value="{{ o }}" {% if filters.outcome == o %}selected{% endif %}>{{ o }}</option>
+            {% endfor %}
+        </select>
+        <label for="event_type">Type</label>
+        <select id="event_type" name="event_type">
+            <option value="">any</option>
+            {% for t in event_types %}
+            <option value="{{ t }}" {% if filters.event_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Filter">
+        <a href="{{ url_for('view_logs') }}">Clear</a>
+    </form>
+
+    <p>Showing {{ records|length }} records (newest first).
+       <a href="{{ url_for('export_logs', **filters) }}">Export these records (JSON Lines)</a></p>
+
+    <table border="1">
+        <tr><th>#</th><th>Time (UTC)</th><th>Type</th><th>Outcome</th><th>Actor</th><th>Source IP</th><th>Detail</th><th>Flags</th></tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.seq }}</td><td>{{ r.ts }}</td><td>{{ r.event_type }}</td><td>{{ r.outcome }}</td>
+            <td>{{ r.actor }}</td><td>{{ r.source_ip }}</td><td>{{ r.detail }}</td>
+            <td>{{ r.flags|join(", ") if r.flags else "" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No matching audit records.</td></tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{{ url_for('index') }}">Back to home</a></p>
 </body>
 </html>

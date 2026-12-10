@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Audit Log Collector</title>
+</head>
+<body>
+    <h1>Audit Log Collector</h1>
+    <p><strong>Notice:</strong> this is a restricted system for authorised administrators only.
+       All access and activity is recorded in the audit log and may be monitored.</p>
+    <h2>Administrator sign in (step 1 of 2)</h2>
+    {% if error %}<p><strong>{{ error }}</strong></p>{% endif %}
+    <form action="{{ url_for('login') }}" method="POST" autocomplete="off">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p><label for="username">Username</label><br>
+        <input id="username" name="username" required maxlength="64"></p>
+        <p><label for="password">Password</label><br>
+        <input id="password" name="password" type="password" required></p>
+        <p><input type="submit" value="I agree - continue"></p>
+    </form>
+</body>
+</html>
