@@ -1,17 +1,33 @@
-# Base image 
-FROM majidockerid/uwe:application7
+# ---- Stage 1: install dependencies into a virtualenv (build tools stay here) ----
+FROM python:3.13-alpine AS builder
+WORKDIR /build
+COPY requirements.txt .
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+
+# ---- Stage 2: minimal runtime image ----
+FROM python:3.13-alpine
+# Apply Alpine security fixes released since the base image was built
+RUN apk upgrade --no-cache
+
+# Dedicated non-root user with no login shell (least privilege)
+RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app -s /sbin/nologin app
+
+# Only the finished virtualenv is copied across, not the build cache
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 WORKDIR /app
-
-COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
+# Code is owned by root so the app user cannot modify it; only logs/ is writable
 COPY templates /app/templates
-
 COPY flask_app.py /app/app.py
+RUN mkdir -p /app/logs && chown app:app /app/logs
 
-RUN mkdir -p /app/logs
-
+USER app
 EXPOSE 5000
 
-CMD ["python", "app.py"]
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:5000/ >/dev/null || exit 1
+
+# Production WSGI server instead of Flask's dev server.
+# 1 worker on purpose: the HMAC hash chain (fix G) needs a single writer.
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--access-logfile", "-", "app:app"]

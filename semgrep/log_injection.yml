@@ -9,3 +9,8 @@ rules:
     pattern-sinks:
       - pattern: $F.write(...)
       - pattern: $LOG.info(...)
+      # Hardened version writes events through write_audit()
+      - pattern: write_audit(...)
+    pattern-sanitizers:
+      # clean_event() escapes control characters and enforces the length limit
+      - pattern: clean_event(...)

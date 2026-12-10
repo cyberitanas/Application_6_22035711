@@ -1,0 +1,25 @@
+== Newest audit record (browser login from Windows host)
+{
+    "actor": "anonymous",
+    "detail": "invalid credentials",
+    "event_type": "login",
+    "flags": [],
+    "hmac": "772293a47495cca503ba02f9076ac5a435ad4b97217fcbfd24e6908c884d54d2",
+    "outcome": "failure",
+    "prev_hash": "994cdfde0cbc60717703a25bc0c0b47babcb473d7a662dcbdd1191fa4b30e53f",
+    "seq": 176,
+    "source_ip": "192.168.44.1",
+    "ts": "2026-12-10T22:56:51.410Z"
+}
+== Records per source_ip (gateway = requests made on the VM itself, null = service start-up)
+    108 "source_ip": "172.20.0.1"
+     51 "source_ip": "172.22.0.1"
+      1 "source_ip": "192.168.44.1"
+     16 "source_ip": null
+== Permissions
+total 92
+drwx------ 2 10001 10001  4096 Dec 10 19:08 .
+drwxrwxr-x 4 uwe   uwe    4096 Dec 10 19:04 ..
+-rw------- 1 10001 10001 65002 Dec 10 22:56 audit.log
+-rw------- 1 10001 10001    16 Dec 10 18:20 audit.log.pre-hardening
+-rw------- 1 10001 10001  9312 Dec 10 20:24 flask_app.log

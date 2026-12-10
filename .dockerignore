@@ -1,0 +1,13 @@
+# Keep secrets and runtime data out of the Docker build context
+certs/
+.env
+*.key
+*.pem
+logs/
+
+# Not needed in any image
+.git/
+evidence/
+stig/
+semgrep/
+*.md

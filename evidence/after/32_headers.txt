@@ -1,0 +1,18 @@
+HTTP/1.1 400 BAD REQUEST
+Server: nginx
+Date: Thu, 10 Dec 2026 21:44:14 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 167
+Connection: keep-alive
+Vary: Cookie
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Cache-Control: no-store
+

@@ -1,0 +1,38 @@
+== 1. Access control
+PASS  GET /logs without login -> sent to login
+PASS  GET /logs/export without login -> sent to login
+PASS  POST /ingest with no token -> 401
+PASS  POST /ingest with wrong token -> 401
+== 2. Ingest and input handling
+PASS  valid event -> 201
+PASS  empty event -> 400
+PASS  newline injection accepted but escaped -> 201
+PASS  no forged line in audit log
+PASS  newline stored as visible \n text
+PASS  record flagged 'control characters escaped'
+PASS  zero-width character escaped -> 201
+PASS  zero-width stored as \u200b
+PASS  600-char event accepted -> 201
+PASS  600-char event flagged truncated
+PASS  20 KB request rejected by nginx -> 413
+PASS  script tag accepted as data -> 201
+PASS  rate limit kicks in on a burst of 25 (some 503s)
+== 3. Sign-in with MFA
+Admin password: 
+PASS  correct password -> MFA step
+PASS  MFA bypass attempt: /logs before code -> sent to login
+PASS  valid MFA code -> signed in, sent home
+PASS  /logs after full sign-in -> 200
+PASS  stored <script> never rendered raw on the page
+PASS  chain verify endpoint says valid
+PASS  replayed MFA code rejected -> 401
+== 4. Lockout (replay above was failure 1)
+PASS  wrong password (failure 2) -> 401
+PASS  wrong password (failure 3, locks) -> 401
+PASS  correct password while locked -> 429
+== 5. Tamper detection (on copies; the live log is untouched)
+PASS  live chain intact
+PASS  modified record detected
+PASS  deleted record detected
+== Restarting flask to clear the test lockout
+== RESULT: 30 passed, 0 failed

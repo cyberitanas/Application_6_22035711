@@ -1,0 +1,10 @@
+- Nikto v2.1.5/2.1.5
++ Target Host: 192.168.44.140
++ Target Port: 443
++ GET /: Uncommon header 'content-security-policy' found, with contents: default-src 'self'; frame-ancestors 'none'
++ GET /: Uncommon header 'referrer-policy' found, with contents: no-referrer
++ GET /: Uncommon header 'x-content-type-options' found, with contents: nosniff
++ GET /: Uncommon header 'strict-transport-security' found, with contents: max-age=31536000
++ GET /: Uncommon header 'x-frame-options' found, with contents: DENY
++ GET /: Hostname '192.168.44.140' does not match certificate's CN 'app6.local'
++ OPTIONS /: Allowed HTTP Methods: OPTIONS, GET, HEAD 

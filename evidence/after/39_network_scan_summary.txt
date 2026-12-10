@@ -1,0 +1,33 @@
+== NETWORK SCANS AFTER (2026-12-10T21:47:25Z)
+-- nmap BEFORE:
+22/tcp  open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.19 (Ubuntu Linux; protocol 2.0)
+23/tcp  open  telnet
+443/tcp open  http    nginx 1.31.10
+-- nmap AFTER:
+443/tcp open  ssl/http nginx
+-- testssl AFTER:
+[1m Overall Grade                [m[1;31mT[m
+-- ZAP BEFORE:
+FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 11	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 57
+-- ZAP AFTER:
+WARN-NEW: Re-examine Cache-control Directives [10015] x 2 
+WARN-NEW: Non-Storable Content [10049] x 5 
+WARN-NEW: Authentication Request Identified [10111] x 1 
+WARN-NEW: Session Management Response Identified [10112] x 2 
+FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 4	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 64
+-- ffuf AFTER (dirb common.txt over https):
+
+login
+logs
+logout
+-- Nikto AFTER:
++ Target Host: 192.168.44.140
++ Target Port: 443
++ GET /: Uncommon header 'content-security-policy' found, with contents: default-src 'self'; frame-ancestors 'none'
++ GET /: Uncommon header 'referrer-policy' found, with contents: no-referrer
++ GET /: Uncommon header 'x-content-type-options' found, with contents: nosniff
++ GET /: Uncommon header 'strict-transport-security' found, with contents: max-age=31536000
++ GET /: Uncommon header 'x-frame-options' found, with contents: DENY
++ GET /: Hostname '192.168.44.140' does not match certificate's CN 'app6.local'
++ OPTIONS /: Allowed HTTP Methods: OPTIONS, GET, HEAD 
+-- Host services disabled: inetd (telnet), ssh.socket, ssh

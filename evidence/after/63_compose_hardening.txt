@@ -1,0 +1,10 @@
+== Hardening settings (both containers)
+app6-flask-1: user=app readonly=true capdrop=[ALL] secopt=[no-new-privileges:true] mem=268435456 pids=100 restart=unless-stopped
+app6-nginx-1: user=nginx readonly=true capdrop=[ALL] secopt=[no-new-privileges:true] mem=134217728 pids=100 restart=unless-stopped
+== Write to app code is blocked (read-only filesystem)
+touch: /app/app.py: Read-only file system
+== Flask has no internet access (internal network)
+wget: bad address 'pypi.org'
+blocked (good)
+== App still reachable through nginx
+GET /login -> 200

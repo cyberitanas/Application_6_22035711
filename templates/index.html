@@ -7,21 +7,23 @@
 </head>
 <body>
     <h1>Audit Log Collector</h1>
+    <p>Signed in as <strong>{{ user }}</strong>. Sessions expire after 10 minutes of inactivity.</p>
     <ul>
-        <li><a href="/logs">View Audit Logs</a></li>
+        <li><a href="{{ url_for('view_logs') }}">View, search and export audit logs</a></li>
+        <li><a href="{{ url_for('verify_logs') }}">Verify log integrity (JSON)</a></li>
     </ul>
 
-    <h2>Submit a Test Event</h2>
-    <!-- For demoing ingestion from another service -->
-    <form action="/ingest" method="POST">
-        <div>
-            <label for="event">Event:</label><br>
-            <input type="text" id="event" name="event" required>
-        </div>
-        <br>
-        <div>
-            <input type="submit" value="Submit Event">
-        </div>
+    <h2>Submit a test event</h2>
+    <form action="{{ url_for('ingest') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p><label for="event">Event (up to 500 characters; longer events are cut and flagged):</label><br>
+        <input type="text" id="event" name="event" required></p>
+        <p><input type="submit" value="Submit event"></p>
+    </form>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="submit" value="Sign out">
     </form>
 </body>
 </html>

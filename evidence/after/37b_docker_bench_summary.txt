@@ -1,0 +1,9 @@
+== docker-bench WARN count by section (1=host 2=daemon 3=daemon files 4=images 5=container runtime 6=operations 7=swarm)
+  BEFORE: total=66  s1=10 s2=7 s4=3 s5=10 
+  AFTER: total=43  s1=10 s2=7 s4=2 s5=3 
+== Section 4-5 WARNs still present AFTER:
+[WARN] 4.5 - Ensure Content trust for Docker is Enabled (Automated)
+[WARN] 4.6 - Ensure that HEALTHCHECK instructions have been added to container images (Automated)
+[WARN] 5.8 - Ensure privileged ports are not mapped within containers (Automated)
+[WARN] 5.9 - Ensure that only needed ports are open on the container (Manual)
+[WARN] 5.14 - Ensure that incoming container traffic is bound to a specific host interface (Automated)
