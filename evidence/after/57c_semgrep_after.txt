@@ -1,0 +1,13 @@
+== A. Registry rules (p/python + p/flask) on the NEW code
+== B. Custom rule on ORIGINAL code (expect 2)
+           46┆ f.write(event + '\n')  # TODO - should be structured/JSON and hash-chained, this is just a
+            ⋮┆----------------------------------------
+           48┆ app.logger.info(f"Ingested audit event: {event}")
+Ran 1 rule on 1 file: 2 findings.
+== D. Custom rule on MUTANT without clean_event (expect 1)
+          399┆ record = write_audit("event", "success", event, flags)
+            ⋮┆----------------------------------------
+          404┆ log.info("Ingested audit event seq=%s actor=%s flags=%s", record["seq"], record["actor"],
+Ran 1 rule on 1 file: 2 findings.
+== C. Custom rule on NEW code (expect 0)
+Ran 1 rule on 1 file: 0 findings.
