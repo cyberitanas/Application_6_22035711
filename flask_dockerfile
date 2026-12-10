@@ -6,6 +6,8 @@ RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r requ
 
 # ---- Stage 2: minimal runtime image ----
 FROM python:3.13-alpine
+# Apply Alpine security fixes released since the base image was built
+RUN apk upgrade --no-cache
 
 # Dedicated non-root user with no login shell (least privilege)
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app -s /sbin/nologin app
