@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: flask_dockerfile
     volumes:
-      - ./logs:/app/logs
+      - ../app6_data/logs:/app/logs
     expose:
       - "5000"
 
