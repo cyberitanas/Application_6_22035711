@@ -14,7 +14,7 @@ All figures come from files in `evidence/before/` and `evidence/after/`. Hardeni
 | Flask image (Trivy, all severities) | 300 | 8 | 20_trivy_app6-flask |
 | Flask image (Grype Critical/High) | 2 / 110 | 0 / 10 (no fix available yet) | 22_grype, 24_scan_summary |
 | Nginx image (Grype Critical/High) | 1 / 16 | 0 / 0 (3 Medium) | 22_grype, 24_scan_summary |
-| Base runtime | Python 3.9 (end of life), root user | Python 3.13 Alpine, uid 10001, gunicorn | 61_flask_image |
+| Base runtime | Python 3.10 (end of life Oct 2026), root user | Python 3.13 Alpine, uid 10001, gunicorn | 61_flask_image |
 | Checkov (passed/failed) | 42 / 4 | 107 / 0 | 56_checkov |
 | ZAP baseline | 11 warnings | 4 informational | 36_zap_summary |
 | docker-bench warnings | 66 (container runtime: 10) | 43 (container runtime: 3) | 37b_docker_bench_summary |
